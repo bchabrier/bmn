@@ -82,7 +82,8 @@ private static string retrieveValue(PwDatabase db, string type, string group, st
     PwGroup gr = db.RootGroup.FindCreateGroup(group, false);
 
     SearchParameters sp = new SearchParameters();
-    sp.SearchString = title;
+    sp.SearchMode = KeePassLib.PwSearchMode.Regular;
+    sp.SearchString = "^" + System.Text.RegularExpressions.Regex.Escape(title) + "$";
     sp.SearchInTitles = true;
     
     PwObjectList<PwEntry> lResults = new PwObjectList<PwEntry>();
